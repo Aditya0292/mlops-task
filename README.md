@@ -107,17 +107,18 @@ docker rm mlops-run
 ```json
 {
   "version": "v1",
-  "rows_processed": 9996,
+  "rows_processed": 10000,
   "metric": "signal_rate",
-  "value": 0.4991,
-  "latency_ms": 18,
+  "value": 0.4989,
+  "latency_ms": 19,
   "seed": 42,
   "status": "success"
 }
 ```
 
 > **Note on `rows_processed`:** with `window=5`, the first 4 rows are the
-> warm-up period and are excluded, so `rows_processed = 10000 − 4 = 9996`.
+> warm-up period. These rows are included in the total count (`rows_processed = 10000`) 
+> and are assigned a signal of `0` because there is not yet enough data for a crossover.
 
 ## Error `metrics.json` (example)
 
