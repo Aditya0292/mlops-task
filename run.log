@@ -1,0 +1,21 @@
+2026-05-02T13:17:25 | INFO     | ============================================================
+2026-05-02T13:17:25 | INFO     | MLOps signal pipeline — JOB START
+2026-05-02T13:17:25 | INFO     |   input  : data.csv
+2026-05-02T13:17:25 | INFO     |   config : config.yaml
+2026-05-02T13:17:25 | INFO     |   output : metrics.json
+2026-05-02T13:17:25 | INFO     |   log    : run.log
+2026-05-02T13:17:25 | INFO     | ============================================================
+2026-05-02T13:17:25 | INFO     | Loading config from: config.yaml
+2026-05-02T13:17:25 | INFO     | Config validated — seed=42 | window=5 | version=v1
+2026-05-02T13:17:25 | INFO     | NumPy random seed set to 42
+2026-05-02T13:17:25 | INFO     | Loading dataset from: data.csv
+2026-05-02T13:17:25 | INFO     | Dataset loaded — rows=10000 | columns=['timestamp', 'open', 'high', 'low', 'close', 'volume']
+2026-05-02T13:17:25 | INFO     | Computing rolling mean — window=5
+2026-05-02T13:17:25 | DEBUG    | Rolling mean computed — NaN rows (warm-up period): 4 | valid rows: 9996
+2026-05-02T13:17:25 | INFO     | Generating binary signal (close > rolling_mean → 1, else → 0)
+2026-05-02T13:17:25 | DEBUG    | Signal generation complete — total rows=10000 | signal_1=4989 | signal_0=5011
+2026-05-02T13:17:25 | INFO     | Metrics summary — rows_processed=10000 | signal_rate=0.4989 | latency_ms=19
+2026-05-02T13:17:25 | INFO     | Metrics written to: metrics.json
+2026-05-02T13:17:25 | INFO     | ============================================================
+2026-05-02T13:17:25 | INFO     | MLOps signal pipeline — JOB END | status=success
+2026-05-02T13:17:25 | INFO     | ============================================================
